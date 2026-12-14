@@ -10,3 +10,6 @@ vite.config.ts.*
 # Python bytecode from the bundled skill scripts
 __pycache__/
 *.pyc
+
+# Engine binary the impeccable launcher may place beside itself
+.claude/skills/impeccable/scripts/bin/
