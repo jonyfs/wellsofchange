@@ -16,6 +16,13 @@ every machine gets the same behavior, rather than relying on personal global con
 | `ui-ux-pro-max` | Claude or user | Searchable design database: styles, palettes, font pairings, product patterns, UX guidelines, and per-stack notes. Driven by `scripts/search.py`, Python 3, no dependencies. |
 | `seo-check` | Claude or user | Audits the search and AI discoverability surface: metadata, structured data, host consistency, hreflang, crawlable text, sitemap freshness. Ships a script. |
 | `seo-content` | Claude or user | How to write the site's search-facing text so both Google and AI answer engines can use it. |
+| `hallmark` | Claude or user | Designing new pages that avoid generated-looking defaults. Not for existing designs unless named. `nutlope/hallmark` @ 04977e1. |
+| `impeccable` | Claude or user | Design, critique and polish commands for existing UI. Its launcher downloads a checksum-verified binary on first use. `pbakaus/impeccable` @ f62fb69. |
+| `unslop` | Claude or user | Removes the AI-generated look from a UI. CC-BY-4.0, by Damir Sokolovsky. `heydamir/unslop` @ 896748a. |
+| `hairline-create`, `hairline-adopt` | Claude or user | Isometric line figures that answer the pointer. `lucasmarkes/hairline` @ 034f4bf. |
+| `astryx` | Claude or user | Pointer to the Astryx design system. Uses the `@astryxdesign/cli` dev dependency, run as `npx astryx`. It needs Node 22.13 or later. This site uses shadcn, so use it only when asked. `meta/astryx` @ 8dd631d. |
+| `pr-reviewer` | Claude or user | Reviews a pull request and publishes a `PASSED` or `BLOCKED` verdict. Required by constitution principle VIII. `jonyfs/pr-reviewer-fixer` 0.31.1 @ 290984b, MIT. |
+| `pr-fixer` | Claude or user | Fixes blocking findings and resolves merge conflicts. Never merges. Same source and version. |
 | `speckit-*` | User only | Spec-driven development flow: specify, clarify, plan, tasks, implement. |
 
 ### Which design skill answers what
@@ -37,6 +44,9 @@ disagree.
    theme.
 3. `frontend-design` answers "does this read as templated", and is the one to reach for when a
    layout feels generic rather than wrong.
+
+`hallmark`, `impeccable` and `unslop` overlap with these three. `site-design` still wins over all of
+them. `astryx` brings its own component library and does not replace shadcn/ui here.
 
 ## Subagents
 
@@ -74,6 +84,10 @@ lives in `CLAUDE.md` at the root.
 `humanizer`, `frontend-design`, and `ui-ux-pro-max` are vendored copies of skills maintained
 elsewhere. They are committed so a fresh clone works without personal global configuration, at the
 cost of not tracking their upstream. Re-copy them when you want a newer version.
+
+`hallmark`, `impeccable`, `unslop`, `hairline-*` and `astryx` are unmodified upstream copies at the
+commits listed above, each with its upstream `LICENSE`. The Magic MCP server
+(`21st-dev/magic-mcp`) is not vendored: each contributor configures it in their own user settings.
 
 `ui-ux-pro-max` carries no license file upstream. Confirm its terms before this repository goes to a
 wider audience.
